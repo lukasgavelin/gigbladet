@@ -168,7 +168,7 @@ app.use((err: Error & { status?: number; type?: string }, _req: Request, res: Re
 const distPath = path.resolve(process.cwd(), 'dist');
 if (fs.existsSync(distPath)) {
   app.use(express.static(distPath));
-  app.get('*', readLimiter, (_req, res) => {
+  app.get('/{*splat}', readLimiter, (_req, res) => {
     res.sendFile(path.join(distPath, 'index.html'));
   });
 }
